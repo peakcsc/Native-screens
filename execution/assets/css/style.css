@@ -1996,6 +1996,9 @@ ul { list-style: none; }
   background-image:
     linear-gradient(rgba(10,22,28,.62), rgba(10,22,28,.70)),
     url("../images/services-bg.webp");
+  background-image:
+    linear-gradient(rgba(10,22,28,.62), rgba(10,22,28,.70)),
+    image-set(url("../images/services-bg.avif") type("image/avif"), url("../images/services-bg.webp") type("image/webp"));
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
@@ -2018,6 +2021,9 @@ ul { list-style: none; }
   background-image:
     linear-gradient(rgba(6,14,18,.66), rgba(6,14,18,.74)),
     url("../images/gallery-bg.webp");
+  background-image:
+    linear-gradient(rgba(6,14,18,.66), rgba(6,14,18,.74)),
+    image-set(url("../images/gallery-bg.avif") type("image/avif"), url("../images/gallery-bg.webp") type("image/webp"));
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
