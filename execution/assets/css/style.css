@@ -1242,8 +1242,11 @@ ul { list-style: none; }
   }
   .nav-links.open a {
     font-size: 1.05rem;
-    padding: 0.5rem 0;
+    padding: 0.85rem 0;
     border-bottom: 1px solid var(--border);
+    color: #0c1f28;
+    text-shadow: none;
+    font-weight: 600;
   }
   .hamburger { display: flex; }
   .about-grid { grid-template-columns: 1fr; }
