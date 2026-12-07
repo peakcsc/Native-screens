@@ -2214,3 +2214,56 @@ h1, h2, h3, h4, .section-title, .hero-headline, .quote-title, .quote-strip-copy 
 @media (min-width: 861px) {
   .section { padding-top: 6.5rem; padding-bottom: 6.5rem; }
 }
+
+
+/* ===== Mobile first screen: logo, headline, trust line, form up top ===== */
+.hero-trust{ display:none; }
+@media (max-width:860px){
+  .hero-stage{ padding-top:4.6rem; gap:.7rem; }
+  .hero-stage .hero-logo-big{ order:3; width:min(190px,50vw); }
+  .hero h1.hero-headline.hero-headline-stage{ order:1; font-size:clamp(1.7rem,7.4vw,2.15rem); line-height:1.1; max-width:350px; margin:0 auto; }
+  .hero-trust{
+    display:block; order:2; margin:0 auto; text-align:center; color:#fff;
+    position:relative; z-index:3;
+    font-size:.84rem; font-weight:600; letter-spacing:0; max-width:340px; line-height:1.4; text-wrap:balance;
+    text-shadow:0 1px 8px rgba(0,0,0,.85);
+  }
+  .hero-trust .ht-stars{ color:#fbbf24; letter-spacing:1px; margin-right:.2rem; }
+  .hero-corner-right{ order:4; margin-top:.6rem; }
+  .hero-corner-left{ order:5; }
+  .hero-reviews-widget{ order:6; }
+}
+
+
+/* ===== Hero ad-style copy: keyword eyebrow + sub-line (mobile) ===== */
+.hero-kw, .hero-sub{ display:none; }
+@media (max-width:860px){
+  .hero-kw{
+    display:block; order:0; position:relative; z-index:3; margin:0 auto -.25rem;
+    color:#fbbf24; font-size:.7rem; font-weight:700; letter-spacing:.13em;
+    text-transform:uppercase; text-align:center; text-shadow:0 1px 6px rgba(0,0,0,.8);
+  }
+  .hero-sub{
+    display:block; order:2; position:relative; z-index:3; margin:0 auto;
+    color:#fff; font-size:.95rem; font-weight:600; text-align:center;
+    max-width:330px; line-height:1.35; text-wrap:balance;
+    text-shadow:0 1px 8px rgba(0,0,0,.85);
+  }
+  .hero-trust{ order:2; }
+  .hero-stage .hero-logo-big{ width:min(150px,40vw); }
+}
+
+
+/* ===== Mobile hero: darkened screened-enclosure photo, white logo, orange accent ===== */
+.hero-acc{ color:#f5a623; }
+@media (max-width:860px){
+  .hero.hero-stage::before{
+    background-image:
+      linear-gradient(180deg, rgba(6,16,22,.78), rgba(6,16,22,.6) 50%, rgba(6,16,22,.8)),
+      url("../images/services-bg.webp");
+    background-size:cover; background-position:center;
+  }
+  .hero-stage .hero-overlay{ display:none; }
+  .hero-kw{ color:#fff; }
+  .hero-stage .hero-logo-big{ width:min(240px,62vw); filter:drop-shadow(0 2px 12px rgba(0,0,0,.6)); }
+}
