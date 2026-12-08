@@ -29,6 +29,34 @@ navLinks.querySelectorAll('a').forEach(link => {
 // ═══ GALLERY — Auto Slider ═══
 // Add your real photos here. hero-bg.jpg is your first real photo.
 const galleryImages = [
+  { src: 'assets/images/projects/job-55-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-54-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-68-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-71-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-74-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-77-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-79-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-82-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-84-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-66-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-73-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-58-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-59-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
+  { src: 'assets/images/projects/job-53-t.webp',
+    alt: 'Screen enclosure project by Native Screens, South Florida' },
   { src: 'assets/images/gallery-pool-enclosure-2.webp',
     alt: 'Pool enclosure by Native Screens — South Florida' },
   { src: 'assets/images/hero-bg.webp',
@@ -76,7 +104,7 @@ function buildSlider() {
     image.loading  = 'lazy';
     image.decoding = 'async';
     item.appendChild(image);
-    item.addEventListener('click', () => openLightboxImg(img.src, img.alt));
+    item.addEventListener('click', () => openLightboxImg(img.src.replace('-t.webp', '.webp'), img.alt));
     track.appendChild(item);
   });
 }
