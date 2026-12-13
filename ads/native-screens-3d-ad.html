@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Native Screens 3D Ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700..800&family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet" />
+<style>
+  :root{ --amber:#f5a623; --ink:#0c1f28; }
+  html,body{ margin:0; height:100%; background:#05111a; overflow:hidden; }
+  body{ display:flex; align-items:center; justify-content:center; font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+  #stage{ position:relative; aspect-ratio:9/16; height:100vh; max-width:100vw; overflow:hidden; background:#9fd3ef; }
+  #stage canvas{ position:absolute; inset:0; width:100%!important; height:100%!important; display:block; }
+  .layer{ position:absolute; inset:0; pointer-events:none; color:#fff; text-align:center; }
+  .brand{ position:absolute; top:3.2%; left:0; right:0; font-weight:800; letter-spacing:.32em; font-size:clamp(10px,1.9vh,22px); text-shadow:0 2px 10px rgba(0,0,0,.5); opacity:.95; }
+  .cap{ position:absolute; left:6%; right:6%; bottom:10%; opacity:0; transform:translateY(20px); }
+  .cap .num{ display:inline-block; background:var(--amber); color:var(--ink); font-weight:800; font-size:clamp(10px,1.7vh,20px); padding:.35em .8em; border-radius:99px; letter-spacing:.08em; margin-bottom:.8em; }
+  .cap h2{ font-family:"Fraunces",serif; font-size:clamp(26px,5.6vh,68px); line-height:1.02; margin:0 0 .3em; text-shadow:0 4px 24px rgba(0,0,0,.55); }
+  .cap p{ font-size:clamp(13px,2.2vh,26px); font-weight:600; margin:0; text-shadow:0 2px 12px rgba(0,0,0,.7); }
+  .shade{ position:absolute; left:0; right:0; bottom:0; height:42%; background:linear-gradient(180deg,rgba(5,17,26,0),rgba(5,17,26,.82)); }
+  .intro, .end{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; padding:0 7%; }
+  .intro h1, .end h1{ font-family:"Fraunces",serif; font-size:clamp(34px,7.4vh,92px); margin:0; line-height:.95; text-shadow:0 6px 30px rgba(0,0,0,.5); }
+  .intro h1 span, .end h1 span{ color:var(--amber); }
+  .intro p{ font-size:clamp(14px,2.5vh,30px); font-weight:700; margin:.7em 0 0; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .end{ background:radial-gradient(ellipse at center, rgba(12,31,40,.78), rgba(5,17,26,.94)); }
+  .end .stars{ color:#fbbf24; font-size:clamp(18px,3vh,36px); letter-spacing:.12em; margin:.9em 0 .2em; }
+  .end .sub{ font-size:clamp(13px,2.2vh,26px); font-weight:700; opacity:.95; margin:0 0 .25em; }
+  .end .phone{ display:inline-block; margin-top:1.1em; background:var(--amber); color:var(--ink); font-weight:800; font-size:clamp(20px,3.6vh,44px); padding:.45em 1.1em; border-radius:14px; box-shadow:0 10px 40px rgba(245,166,35,.45); }
+  .end .web{ margin-top:.9em; font-size:clamp(13px,2.1vh,26px); font-weight:700; opacity:.9; letter-spacing:.04em; }
+  .end .svc{ margin-top:1.2em; font-size:clamp(11px,1.75vh,21px); font-weight:600; opacity:.8; line-height:1.6; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div class="layer">
+    <div class="shade"></div>
+    <div class="brand">NATIVE SCREENS</div>
+    <div class="intro" id="intro"><h1>Native<br /><span>Screens</span></h1><p>South Florida&rsquo;s Trusted Screen Pros</p></div>
+    <div class="cap" id="c1"><span class="num">POOL ENCLOSURES</span><h2>Custom Pool Cages</h2><p>Built strong &amp; built to Florida code</p></div>
+    <div class="cap" id="c2"><span class="num">RESCREENS</span><h2>Torn Screens? Fixed Fast.</h2><p>We keep your frame &amp; save you thousands</p></div>
+    <div class="cap" id="c3"><span class="num">PATIO SCREENS</span><h2>Screen Rooms &amp; Patios</h2><p>Bug-free outdoor living, all year long</p></div>
+    <div class="cap" id="c4"><span class="num">ALUMINUM ROOFS</span><h2>Shade &amp; Storm Protection</h2><p>Insulated aluminum patio covers</p></div>
+    <div class="cap" id="c5"><span class="num">SUPER GUTTERS</span><h2>Built for Florida Rain</h2><p>Oversized seamless gutters &amp; downspouts</p></div>
+    <div class="end" id="end">
+      <h1>Native<br /><span>Screens</span></h1>
+      <div class="stars">★★★★★</div>
+      <p class="sub">5.0 on Google · Family-Owned Since 1972</p>
+      <p class="sub">Licensed &amp; Insured · Free Estimates</p>
+      <div class="phone">(954) 966-0163</div>
+      <div class="web">nativescreens.com</div>
+      <div class="svc">Pool Enclosures · Rescreens · Patio Screens<br />Aluminum Roofs · Super Gutters · Screen Doors</div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const DURATION = 32;
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xbfe3f5, 60, 140);
+const camera = new THREE.PerspectiveCamera(55, 9/16, 0.1, 400);
+
+// sky dome
+const sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.ShaderMaterial({
+  side:THREE.BackSide, depthWrite:false,
+  uniforms:{ top:{value:new THREE.Color(0x2f86d8)}, bot:{value:new THREE.Color(0xcdeefc)} },
+  vertexShader:'varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }',
+  fragmentShader:'uniform vec3 top; uniform vec3 bot; varying vec3 vP; void main(){ float h=clamp(normalize(vP).y*1.6,0.,1.); gl_FragColor=vec4(mix(bot,top,h),1.); }'
+}));
+scene.add(sky);
+
+scene.add(new THREE.HemisphereLight(0xdff3ff, 0x4f7a3a, 0.9));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.4);
+sun.position.set(-22, 34, 20); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-30, right:30, top:30, bottom:-30, near:1, far:90 });
+scene.add(sun);
+
+const mat = (c, o={}) => new THREE.MeshStandardMaterial({ color:c, roughness:.8, ...o });
+const box = (w,h,d,m,x,y,z) => { const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); b.position.set(x,y,z); b.castShadow=b.receiveShadow=true; scene.add(b); return b; };
+
+// ground, house, deck, pool
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(260,260), mat(0x5aa63e,{roughness:1}));
+grass.rotation.x = -Math.PI/2; grass.receiveShadow = true; scene.add(grass);
+const stucco = mat(0xf3ead9), trim = mat(0xffffff,{roughness:.5});
+box(30, 7, 7, stucco, 1, 3.5, -9);
+const roofMatH = mat(0xb5603d);
+for (const s of [1,-1]) { const r=box(31, .35, 4.9, roofMatH, 1, 8.6, -9 + s*1.9); r.rotation.x = s*0.62; }
+for (const x of [-9,-3,8]) { box(2.4,3.2,.15, mat(0x2a3f4a,{roughness:.2,metalness:.3}), x, 3, -5.45); box(2.8,.2,.2,trim,x,4.7,-5.4); }
+box(1.6,4,.15, mat(0x6b4a33), 2.5, 2, -5.45);
+box(16, .3, 14, mat(0xe8dcc6), -3, .15, 1.5);            // pool deck
+box(10.5, .1, 8, mat(0x39b4d8,{roughness:.1,metalness:.1,emissive:0x0a3a50,emissiveIntensity:.4}), -3.5, .32, 2);
+box(11, .32, .5, mat(0xd6c8ad), -3.5, .31, -2.2); box(11,.32,.5,mat(0xd6c8ad),-3.5,.31,6.2);
+box(.5,.32,8.4,mat(0xd6c8ad),-9.2,.31,2); box(.5,.32,8.4,mat(0xd6c8ad),2.2,.31,2);
+box(8, .3, 8, mat(0xd9d2c4), 10, .15, -1.5);             // patio slab
+
+// palms
+function palm(x,z,h,rot){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rot;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.35,h,8), mat(0x8b6b4a)); trunk.position.y=h/2; trunk.rotation.z=.08; trunk.castShadow=true; g.add(trunk);
+  for(let i=0;i<11;i++){ const leaf=new THREE.Mesh(new THREE.ConeGeometry(.38,4.4,3), mat(i%2?0x2f8a3a:0x3c9c45)); leaf.position.set(0,h,0); leaf.rotation.set(2.15+(i%3)*.15,i*Math.PI*2/11,0); leaf.translateY(2); leaf.castShadow=true; g.add(leaf); }
+  scene.add(g);
+}
+palm(-14,-2,11,0); palm(-15,6,9,1); palm(17,-6,12,2); palm(21,11,8.5,3); palm(-6,-14,13,1); palm(10,-14,11,2);
+
+// ---------- frame + screen helpers ----------
+const frameMat = mat(0xffffff,{roughness:.35,metalness:.25});
+const screenMat = () => new THREE.MeshStandardMaterial({ color:0x15202a, transparent:true, opacity:0, roughness:.9, side:THREE.DoubleSide, depthWrite:false });
+function member(a,b,thick=.16){
+  const A=new THREE.Vector3(...a), B=new THREE.Vector3(...b), len=A.distanceTo(B);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(thick,len,thick), frameMat);
+  m.castShadow=true; m.position.copy(A); m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), B.clone().sub(A).normalize());
+  m.userData={A,B,len}; m.geometry.translate(0,len/2,0); m.scale.y=.0001; scene.add(m); return m;
+}
+function panel(pts){ // quad from 4 corners
+  const g=new THREE.BufferGeometry(); const p=pts.flat();
+  g.setAttribute('position', new THREE.Float32BufferAttribute([...p.slice(0,9), ...p.slice(0,3), ...p.slice(6,12)],3));
+  g.computeVertexNormals(); const m=new THREE.Mesh(g, screenMat()); scene.add(m); return m;
+}
+
+// ---------- POOL CAGE (x -10..4, z -5..8) ----------
+const X0=-10, X1=4, Z0=-5.4, Z1=8, H=4.6, RH=7.4;
+const cageMembers=[], cagePanels=[];
+const xs=[X0,-6.5,-3,.5,X1], zs=[Z0,-1.7,1.6,4.8,Z1];
+for(const x of xs){ cageMembers.push(member([x,0,Z1],[x,H,Z1])); }
+for(const z of zs){ cageMembers.push(member([X0,0,z],[X0,H,z])); cageMembers.push(member([X1,0,z],[X1,H,z])); }
+cageMembers.push(member([X0,H,Z1],[X1,H,Z1])); cageMembers.push(member([X0,H,Z0],[X0,H,Z1])); cageMembers.push(member([X1,H,Z0],[X1,H,Z1]));
+cageMembers.push(member([X0,1.2,Z1],[X1,1.2,Z1],.12)); cageMembers.push(member([X0,1.2,Z0],[X0,1.2,Z1],.12)); cageMembers.push(member([X1,1.2,Z0],[X1,1.2,Z1],.12));
+const ridgeZ=(Z0+Z1)/2-1;
+for(const x of xs){ cageMembers.push(member([x,H,Z1],[x,RH,ridgeZ])); cageMembers.push(member([x,RH,ridgeZ],[x,H+1.2,Z0])); }
+cageMembers.push(member([X0,RH,ridgeZ],[X1,RH,ridgeZ]));
+for(let i=0;i<xs.length-1;i++){ const a=xs[i],b=xs[i+1];
+  cagePanels.push(panel([[a,0,Z1],[b,0,Z1],[b,H,Z1],[a,H,Z1]]));
+  cagePanels.push(panel([[a,H,Z1],[b,H,Z1],[b,RH,ridgeZ],[a,RH,ridgeZ]]));
+  cagePanels.push(panel([[a,RH,ridgeZ],[b,RH,ridgeZ],[b,H+1.2,Z0],[a,H+1.2,Z0]]));
+}
+for(const X of [X0,X1]) for(let i=0;i<zs.length-1;i++){ const a=zs[i],b=zs[i+1]; cagePanels.push(panel([[X,0,a],[X,0,b],[X,H,b],[X,H,a]])); }
+const torn = new Set([1,4,7,12,15,18]); // panels that start "torn" for the rescreen scene
+
+// ---------- PATIO SCREEN ROOM (x 6..14, z -5.4..2.4) ----------
+const PX0=6, PX1=14, PZ0=-5.4, PZ1=2.4, PH=3.8;
+const patioMembers=[], patioPanels=[];
+const pxs=[PX0,8.7,11.3,PX1], pzs=[PZ0,-1.5,PZ1];
+for(const x of pxs) patioMembers.push(member([x,0,PZ1],[x,PH,PZ1]));
+for(const z of pzs) patioMembers.push(member([PX1,0,z],[PX1,PH,z]));
+patioMembers.push(member([PX0,PH,PZ1],[PX1,PH,PZ1])); patioMembers.push(member([PX1,PH,PZ0],[PX1,PH,PZ1]));
+patioMembers.push(member([PX0,1.1,PZ1],[PX1,1.1,PZ1],.12)); patioMembers.push(member([PX1,1.1,PZ0],[PX1,1.1,PZ1],.12));
+for(let i=0;i<pxs.length-1;i++) patioPanels.push(panel([[pxs[i],0,PZ1],[pxs[i+1],0,PZ1],[pxs[i+1],PH,PZ1],[pxs[i],PH,PZ1]]));
+for(let i=0;i<pzs.length-1;i++) patioPanels.push(panel([[PX1,0,pzs[i]],[PX1,0,pzs[i+1]],[PX1,PH,pzs[i+1]],[PX1,PH,pzs[i]]]));
+
+// ---------- ALUMINUM ROOF panels ----------
+const roofPanels=[];
+const roofMat = mat(0xf7f7f5,{roughness:.4,metalness:.35});
+for(let i=0;i<6;i++){ const w=(PX1-PX0+.6)/6; const p=box(w-.04,.22,PZ1-PZ0+.8, roofMat, PX0-.3+w*(i+.5), PH+.15, (PZ0+PZ1)/2); p.rotation.x=-.05; p.userData.base=p.position.y; p.visible=false; roofPanels.push(p); }
+
+// ---------- SUPER GUTTER ----------
+const gutterMat = mat(0xffffff,{roughness:.35,metalness:.3});
+const gutter = box(PX1-PX0+.8,.45,.5, gutterMat, (PX0+PX1)/2, PH-.05, PZ1+.65); gutter.scale.x=.0001;
+const spout = box(.32,PH,.32, gutterMat, PX1+.1, PH/2, PZ1+.65); spout.scale.y=.0001;
+const rainN=1400, rainGeo=new THREE.BufferGeometry(), rainPos=new Float32Array(rainN*3), rainSeed=[];
+for(let i=0;i<rainN;i++){ rainSeed.push([Math.random()*40-18, Math.random()*20, Math.random()*30-10, .6+Math.random()*.6]); }
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos,3));
+const rain = new THREE.Points(rainGeo, new THREE.PointsMaterial({ color:0xe6f3ff, size:.16, transparent:true, opacity:0 }));
+scene.add(rain);
+const flowN=120, flowGeo=new THREE.BufferGeometry(), flowPos=new Float32Array(flowN*3);
+flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos,3));
+const flow = new THREE.Points(flowGeo, new THREE.PointsMaterial({ color:0x6ec6ff, size:.16, transparent:true, opacity:0 }));
+scene.add(flow);
+
+// ---------- timeline helpers ----------
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ss=t=>t*t*(3-2*t);
+const seg=(t,a,b)=>ss(clamp((t-a)/(b-a)));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const cams=[ // t, position, target
+  [0,  [30,26,40],[0,3,0]],
+  [3,  [8,16,30],[-3,3,1]],
+  [8.5,[-20,13,24],[-3,3,1]],
+  [9.5,[-3,8,22],[-3,3,3]],
+  [14, [-1,7,20],[-3,3,3]],
+  [15, [24,9,18],[10,2,-1]],
+  [19, [20,8,16],[10,2,-1]],
+  [20, [22,14,16],[10,3,-1]],
+  [23, [16,12,17],[10,3,-1]],
+  [24, [22,6,15],[11,3,0]],
+  [27, [24,7,17],[10,3,-1]],
+  [28, [28,22,36],[0,3,0]],
+  [32, [32,26,40],[0,3,0]]
+];
+function camAt(t){
+  let i=0; while(i<cams.length-2 && t>cams[i+1][0]) i++;
+  const [ta,pa,la]=cams[i], [tb,pb,lb]=cams[i+1]; const k=ss(clamp((t-ta)/(tb-ta)));
+  camera.position.set(lerp(pa[0],pb[0],k),lerp(pa[1],pb[1],k),lerp(pa[2],pb[2],k));
+  camera.lookAt(lerp(la[0],lb[0],k),lerp(la[1],lb[1],k),lerp(la[2],lb[2],k));
+}
+const caps=[['intro',0,3.4],['c1',3.6,8.6],['c2',9.4,14],['c3',14.6,19],['c4',19.6,23.4],['c5',23.8,27.4],['end',28,40]];
+const capEls=Object.fromEntries(caps.map(([id])=>[id,document.getElementById(id)]));
+
+function renderAt(t){
+  t = ((t % DURATION) + DURATION) % DURATION;
+  camAt(t);
+  // pool cage builds (3.5-7), screens fade in (6-8.5); torn panels dark-gapped until rescreen (10-13.5)
+  cageMembers.forEach((m,i)=>{ const k=seg(t,3.5+i*.05,4.4+i*.05); m.scale.y=Math.max(.0001,k); });
+  cagePanels.forEach((p,i)=>{
+    let o=.6*seg(t,6+i*.04,7.2+i*.04);
+    if(torn.has(i)){ const fix=seg(t,10.2+[...torn].indexOf(i)*.5,10.9+[...torn].indexOf(i)*.5); o = t<9 ? o : lerp(.05,.6,fix); p.material.color.set(fix<1&&t>9?0xb9c3c9:0x15202a); }
+    p.material.opacity=o;
+  });
+  // patio screen room (14.8-18.5)
+  patioMembers.forEach((m,i)=>{ m.scale.y=Math.max(.0001,seg(t,14.8+i*.07,15.6+i*.07)); });
+  patioPanels.forEach((p,i)=>{ p.material.opacity=.6*seg(t,16.2+i*.25,17.2+i*.25); });
+  // aluminum roof (19.8-23)
+  roofPanels.forEach((p,i)=>{ const k=seg(t,19.8+i*.45,20.6+i*.45); p.visible=k>0; p.position.y=p.userData.base+(1-k)*6; });
+  // super gutter (24-27)
+  gutter.scale.x=Math.max(.0001,seg(t,24,25)); spout.scale.y=Math.max(.0001,seg(t,24.6,25.4));
+  const rainK=seg(t,24.8,25.6)*(1-seg(t,27.2,28)); rain.material.opacity=.95*rainK; flow.material.opacity=rainK;
+  for(let i=0;i<rainN;i++){ const s=rainSeed[i]; let y=(s[1]-t*14*s[3])%20; if(y<0)y+=20; const onRoof = s[0]>PX0-.3&&s[0]<PX1+.3&&s[2]>PZ0-.4&&s[2]<PZ1+.4; rainPos.set([s[0], onRoof?Math.max(y,PH+.3):y, s[2]], i*3); }
+  rainGeo.attributes.position.needsUpdate=true;
+  for(let i=0;i<flowN;i++){ const u=((i/flowN)+t*.35)%1; if(u<.6){ const k=u/.6; flowPos.set([lerp(PX0,PX1+.1,k), PH-.05, PZ1+.65], i*3);} else { const k=(u-.6)/.4; flowPos.set([PX1+.1, lerp(PH,0,k), PZ1+.65], i*3);} }
+  flowGeo.attributes.position.needsUpdate=true;
+  // captions
+  for(const [id,a,b] of caps){ const el=capEls[id]; const k=seg(t,a,a+.5)*(1-seg(t,b-.4,b)); el.style.opacity=k; if(el.classList.contains('cap')) el.style.transform=`translateY(${(1-k)*20}px)`; }
+  renderer.render(scene,camera);
+}
+window.renderAt = renderAt;
+
+function resize(){ const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const start=performance.now();
+function loop(){ if(!window.__manual) renderAt((performance.now()-start)/1000); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>
