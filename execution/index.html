@@ -275,6 +275,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+
+  <!-- ═══ PRICE STRIP ═══ -->
+  <section class="price-strip" aria-label="Typical prices">
+    <div class="container">
+      <p class="ps-title">Typical South Florida prices</p>
+      <ul class="ps-list">
+        <li><strong>Rescreen</strong><span>from $1,200</span></li>
+        <li><strong>Screened patio</strong><span>from $2,000</span></li>
+        <li><strong>New pool enclosure</strong><span>from $5,000</span></li>
+        <li><strong>Single panel</strong><span>from $35</span></li>
+      </ul>
+      <p class="ps-note">Free, no-pressure estimates · <a href="/pool-cage-rescreen-cost.html">See full price guide →</a></p>
+    </div>
+  </section>
+
   <!-- ═══ GALLERY ═══ -->
   <section class="gallery-section" id="gallery">
     <div class="gallery-header">
@@ -310,6 +325,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="container about-truck-content">
+        <button type="button" class="lite-video" data-yt="rWP1cXRNpxc" aria-label="Play video: Native Screens at work">
+          <img src="assets/images/projects/job-50-t.webp" alt="" loading="lazy" decoding="async" />
+          <span class="lv-play" aria-hidden="true">▶</span>
+          <span class="lv-cap">Watch us at work</span>
+        </button>
         <p class="about-lead">Family-owned in Broward County since 1972 — not a franchise, not a chain. When you call Native Screens, you deal directly with the owner, Larry, and a crew that has been building and repairing South Florida enclosures for over 50 years. No salespeople, no subcontractors, no pressure — just honest work and a quote you can trust.</p>
         <div class="trust-points">
           <div class="trust-point">
@@ -627,6 +647,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
       </div>
     </div>
+    <nav class="footer-mobile-links" aria-label="Footer">
+      <a href="/services.html">Services</a><a href="/gallery.html">Gallery</a><a href="/pool-cage-rescreen-cost.html">Prices</a><a href="/service-areas.html">Service Areas</a><a href="/blog.html">Blog</a><a href="/contact.html">Contact</a>
+    </nav>
     <div class="container footer-google">
       <div class="fg-text">
         <h4>Find Us on Google</h4>
@@ -668,5 +691,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       },5000);
     })();
   </script>
+<script>
+document.querySelectorAll('.lite-video').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title='Native Screens at work';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.className='lv-frame';b.replaceWith(f);});});
+document.querySelectorAll('.service-area .area-column h3').forEach(function(t){t.setAttribute('role','button');t.tabIndex=0;function tog(){t.parentNode.classList.toggle('is-open');}t.addEventListener('click',tog);t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+</script>
 </body>
 </html>
