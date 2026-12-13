@@ -14,6 +14,9 @@
   #stage{ position:relative; aspect-ratio:9/16; height:100vh; max-width:100vw; overflow:hidden; background:#9fd3ef; }
   #stage canvas{ position:absolute; inset:0; width:100%!important; height:100%!important; display:block; }
   .layer{ position:absolute; inset:0; pointer-events:none; color:#fff; text-align:center; }
+  .logo{ width:86%; filter:drop-shadow(0 4px 18px rgba(0,0,0,.7)); }
+  .logo-end{ width:78%; filter:none; }
+  .brand-logo{ position:absolute; top:2.2%; left:50%; transform:translateX(-50%); width:24%; filter:drop-shadow(0 2px 8px rgba(0,0,0,.7)); }
   .brand{ position:absolute; top:3.2%; left:0; right:0; font-weight:800; letter-spacing:.32em; font-size:clamp(10px,1.9vh,22px); text-shadow:0 2px 10px rgba(0,0,0,.5); opacity:.95; }
   .cap{ position:absolute; left:6%; right:6%; bottom:10%; opacity:0; transform:translateY(20px); }
   .cap .num{ display:inline-block; background:var(--amber); color:var(--ink); font-weight:800; font-size:clamp(10px,1.7vh,20px); padding:.35em .8em; border-radius:99px; letter-spacing:.08em; margin-bottom:.8em; }
@@ -24,6 +27,7 @@
   .intro h1, .end h1{ font-family:"Fraunces",serif; font-size:clamp(34px,7.4vh,92px); margin:0; line-height:.95; text-shadow:0 6px 30px rgba(0,0,0,.5); }
   .intro h1 span, .end h1 span{ color:var(--amber); }
   .intro p{ font-size:clamp(14px,2.5vh,30px); font-weight:700; margin:.7em 0 0; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .intro{ background:radial-gradient(ellipse at center, rgba(5,17,26,.72), rgba(5,17,26,.35) 70%); }
   .end{ background:radial-gradient(ellipse at center, rgba(12,31,40,.78), rgba(5,17,26,.94)); }
   .end .stars{ color:#fbbf24; font-size:clamp(18px,3vh,36px); letter-spacing:.12em; margin:.9em 0 .2em; }
   .end .sub{ font-size:clamp(13px,2.2vh,26px); font-weight:700; opacity:.95; margin:0 0 .25em; }
@@ -37,15 +41,15 @@
 <div id="stage">
   <div class="layer">
     <div class="shade"></div>
-    <div class="brand">NATIVE SCREENS</div>
-    <div class="intro" id="intro"><h1>Native<br /><span>Screens</span></h1><p>South Florida&rsquo;s Trusted Screen Pros</p></div>
+    <img class="brand-logo" src="ns-logo.png" alt="" />
+    <div class="intro" id="intro"><img class="logo" src="ns-logo.png" alt="Native Screens" /><p>South Florida&rsquo;s Trusted Screen Pros</p></div>
     <div class="cap" id="c1"><span class="num">POOL ENCLOSURES</span><h2>Custom Pool Cages</h2><p>Built strong &amp; built to Florida code</p></div>
     <div class="cap" id="c2"><span class="num">RESCREENS</span><h2>Torn Screens? Fixed Fast.</h2><p>We keep your frame &amp; save you thousands</p></div>
     <div class="cap" id="c3"><span class="num">PATIO SCREENS</span><h2>Screen Rooms &amp; Patios</h2><p>Bug-free outdoor living, all year long</p></div>
     <div class="cap" id="c4"><span class="num">ALUMINUM ROOFS</span><h2>Shade &amp; Storm Protection</h2><p>Insulated aluminum patio covers</p></div>
     <div class="cap" id="c5"><span class="num">SUPER GUTTERS</span><h2>Built for Florida Rain</h2><p>Oversized seamless gutters &amp; downspouts</p></div>
     <div class="end" id="end">
-      <h1>Native<br /><span>Screens</span></h1>
+      <img class="logo logo-end" src="ns-logo.png" alt="Native Screens" />
       <div class="stars">★★★★★</div>
       <p class="sub">5.0 on Google · Family-Owned Since 1972</p>
       <p class="sub">Licensed &amp; Insured · Free Estimates</p>
@@ -208,6 +212,7 @@ function camAt(t){
 const caps=[['intro',0,3.4],['c1',3.6,8.6],['c2',9.4,14],['c3',14.6,19],['c4',19.6,23.4],['c5',23.8,27.4],['end',28,40]];
 const capEls=Object.fromEntries(caps.map(([id])=>[id,document.getElementById(id)]));
 
+const brandLogo=document.querySelector('.brand-logo');
 function renderAt(t){
   t = ((t % DURATION) + DURATION) % DURATION;
   camAt(t);
@@ -232,6 +237,7 @@ function renderAt(t){
   flowGeo.attributes.position.needsUpdate=true;
   // captions
   for(const [id,a,b] of caps){ const el=capEls[id]; const k=seg(t,a,a+.5)*(1-seg(t,b-.4,b)); el.style.opacity=k; if(el.classList.contains('cap')) el.style.transform=`translateY(${(1-k)*20}px)`; }
+  brandLogo.style.opacity = 1-Math.max(+capEls.intro.style.opacity, +capEls.end.style.opacity);
   renderer.render(scene,camera);
 }
 window.renderAt = renderAt;
