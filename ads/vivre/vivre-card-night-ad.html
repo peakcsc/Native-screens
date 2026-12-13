@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vivre Card Night Ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  :root{ --gold:#f4cf7a; --red:#d4232b; }
+  html,body{ margin:0; height:100%; background:#0b0604; overflow:hidden; }
+  body{ display:flex; align-items:center; justify-content:center; font-family:"Montserrat",system-ui,sans-serif; }
+  #stage{ position:relative; aspect-ratio:9/16; height:100vh; max-width:100vw; overflow:hidden; background:#1a0d07; }
+  #stage canvas{ position:absolute; inset:0; width:100%!important; height:100%!important; display:block; }
+  .layer{ position:absolute; inset:0; pointer-events:none; color:#fff; text-align:center; }
+  .vign{ position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 100%); }
+  .blk{ position:absolute; left:5%; right:5%; opacity:0; }
+  .gold{ background:linear-gradient(180deg,#fff3c4,#f4cf7a 45%,#c8902e); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .redt{ color:var(--red); -webkit-text-stroke:2px #f4cf7a; paint-order:stroke fill; }
+  h1{ font-family:"Cinzel",serif; font-weight:900; margin:0; line-height:.95; font-size:clamp(34px,7.6vh,96px); filter:drop-shadow(0 6px 22px rgba(0,0,0,.8)); }
+  h2{ font-family:"Cinzel",serif; font-weight:900; margin:0; line-height:1; font-size:clamp(24px,5vh,62px); filter:drop-shadow(0 4px 16px rgba(0,0,0,.85)); }
+  .sm{ font-weight:800; font-size:clamp(13px,2.3vh,28px); letter-spacing:.06em; text-shadow:0 2px 12px rgba(0,0,0,.9); margin:.6em 0 0; }
+  .pill{ display:inline-block; background:linear-gradient(180deg,#fbe39a,#d9a441); color:#2a1606; font-weight:800; border-radius:99px; padding:.5em 1.1em; font-size:clamp(12px,2vh,24px); letter-spacing:.04em; box-shadow:0 8px 30px rgba(0,0,0,.6); }
+  .free{ display:inline-block; background:var(--red); color:#fff; font-weight:800; border:3px solid var(--gold); border-radius:14px; padding:.35em .9em; font-size:clamp(22px,4.2vh,52px); letter-spacing:.04em; box-shadow:0 10px 40px rgba(212,35,43,.55); margin-top:.5em; }
+  .row{ font-family:"Cinzel",serif; font-weight:900; font-size:clamp(20px,3.9vh,48px); line-height:1.15; filter:drop-shadow(0 4px 14px rgba(0,0,0,.85)); }
+  .row small{ display:block; font-family:"Montserrat"; font-weight:800; font-size:.55em; letter-spacing:.12em; color:#fff; margin-bottom:.15em; }
+  .logo{ width:52%; border-radius:50%; box-shadow:0 0 0 4px rgba(244,207,122,.5), 0 20px 60px rgba(0,0,0,.7); }
+  #endcard{ inset:0; left:0; right:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 6%; background:radial-gradient(ellipse at center, rgba(40,10,6,.55), rgba(10,4,2,.9)); }
+  #endcard .logo{ width:40%; margin-bottom:.9em; }
+  #endcard .row{ font-size:clamp(16px,3vh,38px); margin-top:.5em; }
+  #endcard .addr{ font-weight:700; font-size:clamp(12px,2vh,24px); margin-top:.2em; }
+  #endcard .pill{ margin-top:1em; font-size:clamp(10px,1.65vh,20px); }
+  #endcard .line2{ font-weight:800; font-size:clamp(10px,1.7vh,21px); letter-spacing:.06em; margin-top:.8em; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div class="layer">
+    <div class="vign"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(10,4,2,0),rgba(10,4,2,.88) 45%,rgba(10,4,2,.95))"></div>
+    <div class="blk" id="b0" style="top:14%"><img class="logo" src="vivre-logo.png" alt="Vivre Card Vault" /></div>
+    <div class="blk" id="b1" style="bottom:13%"><h1 class="gold">Vivre Card<br />Night</h1><p class="sm gold">THE CHRISTMAS CHASE</p><div class="pill" style="margin-top:.8em">FREE 2-DAY CARD SHOW</div></div>
+    <div class="blk" id="b2" style="bottom:14%"><h2 class="redt">Pokémon · One Piece</h2><p class="sm">SPORTS CARDS · TCG &amp; COLLECTIBLES</p></div>
+    <div class="blk" id="b3" style="bottom:14%"><h2 class="gold">75+ Vendors</h2><p class="sm">BUY · SELL · TRADE · HOLIDAY RAFFLES</p></div>
+    <div class="blk" id="b4" style="bottom:13%"><div class="row gold"><small>FRIDAY</small>DEC 18 · 5–10 PM</div><div class="row gold" style="margin-top:.5em"><small>SATURDAY</small>DEC 19 · 10 AM–5 PM</div></div>
+    <div class="blk" id="b5" style="bottom:13%"><h2 class="gold">Miramar<br />Readiness Center</h2><p class="sm">5001 FLAMINGO RD · MIRAMAR, FL 33027</p><div class="free">FREE ADMISSION</div></div>
+    <div class="blk" id="endcard">
+      <img class="logo" src="vivre-logo.png" alt="Vivre Card Vault" />
+      <h1 class="gold" style="font-size:clamp(28px,5.8vh,74px)">Vivre Card Night</h1>
+      <p class="sm gold" style="margin-top:.3em">THE CHRISTMAS CHASE · FREE 2-DAY CARD SHOW</p>
+      <div class="row gold">FRI DEC 18 · 5–10 PM</div>
+      <div class="row gold" style="margin-top:.15em">SAT DEC 19 · 10 AM–5 PM</div>
+      <div class="row" style="color:#fff;font-size:clamp(14px,2.5vh,32px);margin-top:.7em">Miramar Readiness Center</div>
+      <div class="addr">5001 Flamingo Rd, Miramar, FL 33027</div>
+      <div class="pill">POKÉMON · ONE PIECE · SPORTS CARDS · TCG &amp; COLLECTIBLES</div>
+      <div class="line2">75+ VENDORS · BUY / SELL / TRADE · HOLIDAY RAFFLES</div>
+      <div class="free" style="font-size:clamp(16px,3vh,38px)">FREE ADMISSION</div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+const DURATION = 28;
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x140904);
+scene.fog = new THREE.Fog(0x140904, 18, 60);
+const camera = new THREE.PerspectiveCamera(50, 9/16, .1, 200);
+
+scene.add(new THREE.AmbientLight(0xffe2c0, .55));
+const key = new THREE.SpotLight(0xfff0d8, 220, 60, .55, .5); key.position.set(0,16,8); key.target.position.set(0,0,0); scene.add(key, key.target);
+const redL = new THREE.PointLight(0xff2a2a, 40, 30); redL.position.set(-8,5,4); scene.add(redL);
+const grnL = new THREE.PointLight(0x2bd46a, 25, 30); grnL.position.set(8,5,2); scene.add(grnL);
+
+// table
+const wood = new THREE.MeshStandardMaterial({ color:0x5a2e16, roughness:.6 });
+const cloth = new THREE.MeshStandardMaterial({ color:0x0d0d10, roughness:1 });
+const top = new THREE.Mesh(new THREE.BoxGeometry(18,.5,9), wood); top.position.y=-.25; scene.add(top);
+const felt = new THREE.Mesh(new THREE.BoxGeometry(17,.06,8), cloth); felt.position.y=.03; scene.add(felt);
+
+// slab textures (generic art, no characters)
+function slabTex(seed){
+  const c=document.createElement('canvas'); c.width=256; c.height=400; const g=c.getContext('2d');
+  const r=(a,b)=>a+(b-a)*((Math.sin(seed*9301+a*49297)*233280)%1+1)%1;
+  g.fillStyle='#e9eef2'; g.fillRect(0,0,256,400);
+  g.fillStyle='#c8101e'; g.fillRect(10,10,236,58); g.fillStyle='#fff'; for(let i=0;i<3;i++) g.fillRect(20,20+i*14,140-i*30,7); g.font='bold 26px Arial'; g.fillText(String(9+(seed%2)),205,50);
+  const hues=[[0,40],[200,260],[280,330],[40,60],[120,170],[340,20]][seed%6];
+  const gr=g.createLinearGradient(0,80,256,390); gr.addColorStop(0,`hsl(${hues[0]},90%,55%)`); gr.addColorStop(1,`hsl(${hues[1]},85%,35%)`);
+  g.fillStyle='#f6d04d'; g.fillRect(24,80,208,306); g.fillStyle=gr; g.fillRect(32,88,192,290);
+  g.globalAlpha=.85; g.fillStyle=`hsl(${(hues[0]+180)%360},90%,70%)`;
+  const shape=seed%4; g.beginPath();
+  if(shape===0){ g.arc(128,200,60,0,7); }
+  else if(shape===1){ for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, rr=i%2?28:70; g.lineTo(128+Math.cos(a)*rr,205+Math.sin(a)*rr);} }
+  else if(shape===2){ g.moveTo(128,130); g.lineTo(190,260); g.lineTo(66,260); }
+  else { g.ellipse(128,205,70,46,.4,0,7); }
+  g.fill(); g.globalAlpha=.35; g.fillStyle='#fff';
+  for(let i=0;i<6;i++){ g.fillRect(32,100+i*48,192,8); }
+  g.globalAlpha=1; g.fillStyle='rgba(255,255,255,.9)'; g.fillRect(40,300,176,10); g.fillRect(40,318,130,8); g.fillRect(40,334,150,8);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
+}
+const slabs=[];
+function slab(seed){
+  const tex=slabTex(seed);
+  const front=new THREE.MeshPhysicalMaterial({ map:tex, roughness:.25, metalness:.1, clearcoat:1, clearcoatRoughness:.05, iridescence:.6, iridescenceIOR:1.6 });
+  const edge=new THREE.MeshPhysicalMaterial({ color:0xdfe8ee, roughness:.1, transmission:.5, thickness:.2, clearcoat:1 });
+  const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.5,.14), [edge,edge,edge,edge,front,front]);
+  scene.add(m); slabs.push(m); return m;
+}
+// table rows
+const tableSlabs=[];
+for(let row=0;row<3;row++) for(let i=0;i<7;i++){
+  const s=slab(row*7+i); s.rotation.x=-1.2; s.position.set(-6+i*2,.35+row*.12,2.6-row*2.2); s.userData.base=s.position.clone(); tableSlabs.push(s);
+}
+// hero swirling slabs
+const hero=[]; for(let i=0;i<14;i++){ const s=slab(30+i); hero.push(s); }
+
+// string lights + snow
+const bulbs=new THREE.Group(); scene.add(bulbs);
+const bulbGeo=new THREE.SphereGeometry(.09,8,8);
+for(const side of [-1,1]) for(let i=0;i<40;i++){
+  const x=side*(1.5+i*.45), y=11.5-Math.sin(i/39*Math.PI)*1.6-i*.05, col=[0xffd36b,0xff3b3b,0x48e07a,0xffffff][i%4];
+  const b=new THREE.Mesh(bulbGeo,new THREE.MeshBasicMaterial({color:col})); b.position.set(x,y,-4); bulbs.add(b);
+}
+const snowN=700, snowGeo=new THREE.BufferGeometry(), snowPos=new Float32Array(snowN*3), snowSeed=[];
+for(let i=0;i<snowN;i++) snowSeed.push([Math.random()*30-15,Math.random()*18,Math.random()*16-10,.3+Math.random()*.6,Math.random()*6]);
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xfff1d0,size:.07,transparent:true,opacity:.85}));
+scene.add(snow);
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ss=t=>t*t*(3-2*t), seg=(t,a,b)=>ss(clamp((t-a)/(b-a))), lerp=(a,b,k)=>a+(b-a)*k;
+const cams=[[0,[0,6,16],[0,3,0]],[4,[0,5,12],[0,3.5,0]],[9,[5,3,9],[0,1,0]],[14,[-5,3.5,9],[0,1,0]],[19,[0,8,10],[0,0,0]],[23,[0,4,13],[0,3,0]],[28,[0,6,16],[0,3,0]]];
+function camAt(t){ let i=0; while(i<cams.length-2&&t>cams[i+1][0]) i++; const [ta,pa,la]=cams[i],[tb,pb,lb]=cams[i+1], k=ss(clamp((t-ta)/(tb-ta)));
+  camera.position.set(lerp(pa[0],pb[0],k),lerp(pa[1],pb[1],k),lerp(pa[2],pb[2],k)); camera.lookAt(lerp(la[0],lb[0],k),lerp(la[1],lb[1],k),lerp(la[2],lb[2],k)); }
+const blocks=[['b0',.3,4.2],['b1',.6,4.2],['b2',4.6,9],['b3',9.4,13.8],['b4',14.2,18.8],['b5',19.2,23.2],['endcard',23.6,40]];
+const els=Object.fromEntries(blocks.map(([id])=>[id,document.getElementById(id)]));
+
+function renderAt(t){
+  t=((t%DURATION)+DURATION)%DURATION; camAt(t);
+  // hero cards: fly in to a swirling ring (0-4), orbit, then settle to a fan behind end card
+  hero.forEach((s,i)=>{
+    const a=i/hero.length*Math.PI*2 + t*.45, rad=lerp(14,4.2,seg(t,0,2.8));
+    const y=4.2+Math.sin(t*1.3+i)*.5 + (i%2?.9:-.6);
+    s.position.set(Math.cos(a)*rad, y, Math.sin(a)*rad*.6-1.5);
+    s.rotation.set(Math.sin(t+i)*.15, -a+Math.PI/2 + t*.8, Math.sin(t*.7+i)*.12);
+  });
+  tableSlabs.forEach((s,i)=>{ const b=s.userData.base; s.position.y=b.y+(1-seg(t,1+i*.06,1.8+i*.06))*8; });
+  for(let i=0;i<snowN;i++){ const s=snowSeed[i]; let y=(s[1]-t*s[3])%18; if(y<0)y+=18; snowPos.set([s[0]+Math.sin(t+s[4])*.4,y,s[2]],i*3); }
+  snowGeo.attributes.position.needsUpdate=true;
+  bulbs.children.forEach((b,i)=>{ b.scale.setScalar(.8+.5*Math.max(0,Math.sin(t*4+i*1.7))); });
+  redL.intensity=30+15*Math.sin(t*2); grnL.intensity=20+10*Math.sin(t*2+2);
+  for(const [id,a,b] of blocks){ const el=els[id], k=seg(t,a,a+.5)*(1-seg(t,b-.4,b)); el.style.opacity=k; if(id!=='endcard') el.style.transform=`translateY(${(1-k)*24}px) scale(${.96+.04*k})`; }
+  renderer.render(scene,camera);
+}
+window.renderAt=renderAt;
+function resize(){ const r=stage.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+const start=performance.now(); (function loop(){ if(!window.__manual) renderAt((performance.now()-start)/1000); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>
