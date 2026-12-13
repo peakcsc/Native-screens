@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Peak Bio-Clean Ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{ --teal:#e3121b; --navy:#0a1a2b; }
+  html,body{ margin:0; height:100%; background:#050c14; overflow:hidden; }
+  body{ display:flex; align-items:center; justify-content:center; font-family:"Montserrat",system-ui,sans-serif; }
+  #stage{ position:relative; aspect-ratio:9/16; height:100vh; max-width:100vw; overflow:hidden; background:#0a1420; }
+  #stage canvas{ position:absolute; inset:0; width:100%!important; height:100%!important; display:block; }
+  .layer{ position:absolute; inset:0; pointer-events:none; color:#fff; text-align:center; }
+  .shade{ position:absolute; left:0; right:0; bottom:0; height:46%; background:linear-gradient(180deg,rgba(5,12,20,0),rgba(5,12,20,.88) 50%,rgba(5,12,20,.95)); }
+  .plogo{ display:block; margin:0 auto; filter:drop-shadow(0 4px 18px rgba(0,0,0,.8)); }
+  #intro .plogo{ width:80%; }
+  #endcard .plogo{ width:72%; }
+  .corner .plogo{ width:30%; }
+  .mark{ display:inline-flex; align-items:center; gap:.35em; font-weight:900; letter-spacing:.02em; }
+  .mark svg{ height:1em; width:auto; }
+  .mark .b{ color:var(--teal); }
+  .corner{ position:absolute; top:2.6%; left:0; right:0; font-size:clamp(12px,2.1vh,26px); text-shadow:0 2px 10px rgba(0,0,0,.7); }
+  .blk{ position:absolute; left:6%; right:6%; opacity:0; }
+  .tag{ display:inline-block; border:2px solid var(--teal); color:#fff; background:var(--teal)!important; font-weight:800; font-size:clamp(11px,1.8vh,22px); letter-spacing:.12em; padding:.35em .9em; border-radius:99px; background:rgba(5,12,20,.55); margin-bottom:.7em; }
+  h2{ font-weight:900; margin:0; line-height:1.02; font-size:clamp(28px,5.6vh,70px); text-shadow:0 4px 22px rgba(0,0,0,.7); }
+  .sub{ font-weight:600; font-size:clamp(13px,2.3vh,28px); margin:.5em 0 0; opacity:.95; text-shadow:0 2px 12px rgba(0,0,0,.85); }
+  #intro{ top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at center,rgba(5,12,20,.55),rgba(5,12,20,.2) 70%); }
+  #intro .plogo{ display:block; margin:0 auto; filter:drop-shadow(0 4px 18px rgba(0,0,0,.8)); }
+  #intro .plogo{ width:80%; }
+  #endcard .plogo{ width:72%; }
+  .corner .plogo{ width:30%; }
+  .mark{ font-size:clamp(34px,7vh,90px); text-shadow:0 6px 30px rgba(0,0,0,.6); }
+  #endcard{ top:0; bottom:0; left:0; right:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 6%; background:radial-gradient(ellipse at center,rgba(10,26,43,.9),rgba(5,12,20,.97)); }
+  #endcard .plogo{ display:block; margin:0 auto; filter:drop-shadow(0 4px 18px rgba(0,0,0,.8)); }
+  #intro .plogo{ width:80%; }
+  #endcard .plogo{ width:72%; }
+  .corner .plogo{ width:30%; }
+  .mark{ font-size:clamp(30px,6vh,78px); }
+  .badges{ margin-top:1em; font-weight:800; font-size:clamp(13px,2.4vh,30px); letter-spacing:.06em; color:var(--teal); }
+  .phone{ display:inline-block; margin-top:1em; background:var(--teal); color:#fff; font-weight:900; font-size:clamp(22px,4vh,50px); padding:.45em 1em; border-radius:14px; box-shadow:0 10px 40px rgba(227,18,27,.45); }
+  .web{ margin-top:.8em; font-weight:700; font-size:clamp(14px,2.3vh,28px); }
+  .svc{ margin-top:1.2em; font-weight:600; font-size:clamp(11px,1.8vh,22px); opacity:.85; line-height:1.6; }
+  .area{ margin-top:.7em; font-weight:700; font-size:clamp(12px,2vh,24px); opacity:.9; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div class="layer">
+    <div class="shade"></div>
+    <div class="corner" id="corner"><img class="plogo" src="peak-logo.png" alt="Peak Bio-Clean" /></div>
+    <div class="blk" id="intro"><img class="plogo" src="peak-logo.png" alt="Peak Bio-Clean" /><p class="sub">Serving South Florida</p><p class="sub" style="color:#ff3b3b;font-weight:800">Available 24/7</p></div>
+    <div class="blk" id="c1" style="bottom:12%"><span class="tag">CRIME SCENE CLEANUP</span><h2>Restored Safely &amp; Thoroughly</h2><p class="sub">Biohazard removal done right</p></div>
+    <div class="blk" id="c2" style="bottom:12%"><span class="tag">TRAUMA CLEANUP</span><h2>Handled With Care</h2><p class="sub">Compassionate help when you need it most</p></div>
+    <div class="blk" id="c3" style="bottom:12%"><span class="tag">UNATTENDED DEATH</span><h2>Discreet &amp; Respectful</h2><p class="sub">We restore the home so families can heal</p></div>
+    <div class="blk" id="c4" style="bottom:12%"><span class="tag">HOARDING CLEANUP</span><h2>A Fresh Start</h2><p class="sub">Judgment-free, room by room</p></div>
+    <div class="blk" id="c5" style="bottom:12%"><span class="tag">ODOR REMOVAL</span><h2>Clean, Fresh &amp; Safe</h2><p class="sub">Odors eliminated at the source</p></div>
+    <div class="blk" id="endcard">
+      <img class="plogo" src="peak-logo.png" alt="Peak Bio-Clean" />
+      <div class="badges">24/7 · COMPASSIONATE · DISCREET</div>
+      <div class="phone">407-758-0682</div>
+      <div class="web">peakbioclean.com</div>
+      <div class="svc">Crime Scene · Trauma Cleanup · Unattended Death<br />Hoarding Cleanup · Odor Removal</div>
+      <div class="area">Serving South Florida</div>
+    </div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+const DURATION=30;
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(55,9/16,.1,100);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
+const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;scene.add(o);return o;};
+
+// room
+const wallM=mat(0xd9dde0), floorM=mat(0x9c8670,{roughness:.6});
+add(new THREE.BoxGeometry(14,.2,12),floorM,0,-.1,0);
+add(new THREE.BoxGeometry(14,7,.2),wallM,0,3.5,-6);
+add(new THREE.BoxGeometry(.2,7,12),wallM,-7,3.5,0);
+add(new THREE.BoxGeometry(.2,7,12),wallM,7,3.5,0);
+// window
+const win=add(new THREE.BoxGeometry(3,2.2,.1),new THREE.MeshStandardMaterial({color:0x9fd6ff,emissive:0x9fd6ff,emissiveIntensity:.15}),2.5,3.6,-5.88);
+// furniture
+add(new THREE.BoxGeometry(4,1,1.8),mat(0x45607a),-3,.5,-4.4); add(new THREE.BoxGeometry(4,1.1,.4),mat(0x3d566e),-3,1.3,-5.2);
+add(new THREE.BoxGeometry(2.2,.12,1.2),mat(0x7a5a3c),-3,.75,-1.8);
+for(const x of [-4,-2]) add(new THREE.BoxGeometry(.1,.7,.1),mat(0x7a5a3c),x,.35,-1.8);
+add(new THREE.BoxGeometry(1.6,.9,.8),mat(0x6b5440),4.6,.45,-5.3);
+
+// stains (fade with sanitize)
+const stains=[];
+for(const [x,z,r] of [[-.5,0,.9],[1.4,1.2,.6],[-1.6,1.6,.5],[.8,-1.4,.45],[2.6,-.2,.35]]){
+  const s=new THREE.Mesh(new THREE.CircleGeometry(r,24),new THREE.MeshStandardMaterial({color:0x3a2a1c,transparent:true,opacity:.85,roughness:1}));
+  s.rotation.x=-Math.PI/2; s.position.set(x,.011,z); scene.add(s); stains.push(s);
+}
+// clutter (hoarding)
+const clutter=[]; const cm=[0x8a6a45,0x6c7a86,0x9a8a6a,0x5c4a3a,0x7d6b55];
+for(let i=0;i<30;i++){ const w=.5+Math.random()*.7,h=.3+Math.random()*.6,d=.4+Math.random()*.6;
+  const b=add(new THREE.BoxGeometry(w,h,d),mat(cm[i%5]),-5+Math.random()*10,h/2+(i>20?.6:0),-5+Math.random()*4.5);
+  b.rotation.y=Math.random()*3; b.userData={p:b.position.clone(),r:b.rotation.y,v:new THREE.Vector3((Math.random()-.5)*2,.6+Math.random(),1+Math.random()*2)}; clutter.push(b); }
+function dot(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+// odor haze
+const hazeN=260,hazeGeo=new THREE.BufferGeometry(),hazePos=new Float32Array(hazeN*3),hazeSeed=[];
+for(let i=0;i<hazeN;i++) hazeSeed.push([Math.random()*12-6,Math.random()*4,Math.random()*10-5,Math.random()*6]);
+hazeGeo.setAttribute('position',new THREE.BufferAttribute(hazePos,3));
+const haze=new THREE.Points(hazeGeo,new THREE.PointsMaterial({color:0x9aa86a,size:.9,map:dot(),transparent:true,opacity:.35,depthWrite:false}));
+scene.add(haze);
+// sparkles (clean)
+const spN=160,spGeo=new THREE.BufferGeometry(),spPos=new Float32Array(spN*3),spSeed=[];
+for(let i=0;i<spN;i++) spSeed.push([Math.random()*12-6,Math.random()*5,Math.random()*10-5,Math.random()*6]);
+spGeo.setAttribute('position',new THREE.BufferAttribute(spPos,3));
+const sparkle=new THREE.Points(spGeo,new THREE.PointsMaterial({color:0xffffff,size:.25,map:dot(),transparent:true,opacity:0,depthWrite:false}));
+scene.add(sparkle);
+
+// technician (white suit, teal visor) + sanitize wand
+const tech=new THREE.Group(); scene.add(tech);
+const suit=mat(0xf4f6f8,{roughness:.5});
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,1.1,6,12),suit); body.position.y=1.15; body.castShadow=true; tech.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),suit); head.position.y=2.15; tech.add(head);
+const visor=new THREE.Mesh(new THREE.SphereGeometry(.24,16,16,0,Math.PI*2,0,Math.PI/2.4),new THREE.MeshStandardMaterial({color:0x1d2a36,metalness:.6,roughness:.2,emissive:0x0a1a28,emissiveIntensity:.5}));
+visor.rotation.x=Math.PI/2; visor.position.set(0,2.15,.18); tech.add(visor);
+const pack=new THREE.Mesh(new THREE.BoxGeometry(.5,.7,.3),mat(0xe9ecef)); pack.position.set(0,1.4,-.4); tech.add(pack);
+const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.6,4,8),suit); arm.position.set(.42,1.35,.25); arm.rotation.x=-1.1; tech.add(arm);
+const wand=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.9),mat(0x333a40)); wand.position.set(.48,1.05,.75); wand.rotation.x=-1.2; tech.add(wand);
+const glow=new THREE.PointLight(0xcfefff,0,5); glow.position.set(.5,.6,1.1); tech.add(glow);
+const beam=new THREE.Mesh(new THREE.ConeGeometry(.6,1.2,24,1,true),new THREE.MeshBasicMaterial({color:0xcfefff,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+beam.position.set(.5,.45,1.25); beam.rotation.x=-.4; tech.add(beam);
+
+// lights
+const amb=new THREE.AmbientLight(0xffffff,.2); scene.add(amb);
+const ceil=new THREE.PointLight(0xfff2dc,0,30); ceil.position.set(0,6.4,0); ceil.castShadow=true; scene.add(ceil);
+const sunL=new THREE.SpotLight(0xfff4e0,0,30,.6,.6); sunL.position.set(2.5,5,-8); sunL.target.position.set(0,0,2); scene.add(sunL,sunL.target);
+const dimL=new THREE.PointLight(0x6d86a8,10,25); dimL.position.set(-3,5,4); scene.add(dimL);
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ss=t=>t*t*(3-2*t), seg=(t,a,b)=>ss(clamp((t-a)/(b-a))), lerp=(a,b,k)=>a+(b-a)*k;
+const cams=[[0,[0,4,11],[0,1.8,-2]],[3,[3,3.2,7],[-.5,.5,0]],[8,[-3,3,7],[0,.6,0]],[13,[4,3.6,8],[0,1,-1]],[18,[0,5.5,9],[0,.8,-1]],[22,[-4,3,8],[0,1.5,-2]],[26,[0,3.4,9],[0,2,-3]],[30,[0,4,11],[0,1.8,-2]]];
+function camAt(t){let i=0;while(i<cams.length-2&&t>cams[i+1][0])i++;const[ta,pa,la]=cams[i],[tb,pb,lb]=cams[i+1],k=ss(clamp((t-ta)/(tb-ta)));
+  camera.position.set(lerp(pa[0],pb[0],k),lerp(pa[1],pb[1],k),lerp(pa[2],pb[2],k));camera.lookAt(lerp(la[0],lb[0],k),lerp(la[1],lb[1],k),lerp(la[2],lb[2],k));}
+const blocks=[['intro',0,3.2],['c1',3.5,8],['c2',8.4,12.8],['c3',13.2,17.6],['c4',18,21.8],['c5',22.2,25.8],['endcard',26.2,40]];
+const els=Object.fromEntries(blocks.map(([id])=>[id,document.getElementById(id)])); const corner=document.getElementById('corner');
+
+function renderAt(t){
+  t=((t%DURATION)+DURATION)%DURATION; camAt(t);
+  // technician path: walks across room sanitizing 3-17
+  const wk=seg(t,3,17); const px=lerp(-3,3,wk), pz=1.5+Math.sin(wk*Math.PI*2)*1.2;
+  tech.position.set(px,0,pz); tech.rotation.y=Math.atan2(Math.cos(wk*Math.PI*2)*1.2*Math.PI*2/6,1)*.6+Math.sin(t*2)*.15;
+  tech.visible=t>2.5&&t<26; body.position.y=1.15+Math.abs(Math.sin(t*4))*.04;
+  const on=seg(t,3.4,4)*(1-seg(t,16.6,17.2)); glow.intensity=6*on*(.8+.2*Math.sin(t*10)); beam.material.opacity=.28*on;
+  // stains fade as tech passes 3-15
+  stains.forEach((s,i)=>{ s.material.opacity=.85*(1-seg(t,4+i*1.9,6+i*1.9)); });
+  // lighting: dim -> bright (12-19)
+  const br=seg(t,12,19); ceil.intensity=lerp(0,38,br); sunL.intensity=lerp(0,140,br); amb.intensity=lerp(.2,.6,br); dimL.intensity=lerp(10,2,br);
+  win.material.emissiveIntensity=lerp(.1,1.2,br);
+  scene.background=new THREE.Color().lerpColors(new THREE.Color(0x0a1420),new THREE.Color(0xdbe9f2),br);
+  // clutter clears 18.2-21.5
+  clutter.forEach((b,i)=>{ const k=seg(t,18.2+i*.06,19.4+i*.06); const u=b.userData;
+    b.position.set(u.p.x+u.v.x*k*6,u.p.y+u.v.y*k*5+k*k*2,u.p.z+u.v.z*k*7); b.rotation.y=u.r+k*4; b.scale.setScalar(Math.max(.001,1-k)); b.visible=k<1; });
+  function dot(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+// odor haze clears 22.4-25.4, sparkles after
+  const hz=1-seg(t,22.4,25.4); haze.material.opacity=.35*hz;
+  for(let i=0;i<hazeN;i++){const s=hazeSeed[i];hazePos.set([s[0]+Math.sin(t*.4+s[3])*.5,(s[1]+t*.15+(1-hz)*6)%5,s[2]+Math.cos(t*.3+s[3])*.5],i*3);} hazeGeo.attributes.position.needsUpdate=true;
+  sparkle.material.opacity=seg(t,23.5,25)*(1-seg(t,27.5,28.5));
+  for(let i=0;i<spN;i++){const s=spSeed[i];spPos.set([s[0],(s[1]+t*.4)%5,s[2]],i*3);} spGeo.attributes.position.needsUpdate=true;
+  sparkle.material.size=.18+.12*Math.abs(Math.sin(t*6));
+  for(const [id,a,b] of blocks){const el=els[id],k=seg(t,a,a+.5)*(1-seg(t,b-.4,b));el.style.opacity=k;if(id.startsWith('c'))el.style.transform=`translateY(${(1-k)*22}px)`;}
+  corner.style.opacity=1-Math.max(+els.intro.style.opacity,+els.endcard.style.opacity);
+  renderer.render(scene,camera);
+}
+window.renderAt=renderAt;
+function resize(){const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+const start=performance.now();(function loop(){if(!window.__manual)renderAt((performance.now()-start)/1000);requestAnimationFrame(loop);})();
+</script>
+</body>
+</html>
