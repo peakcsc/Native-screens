@@ -2357,3 +2357,7 @@ h1, h2, h3, h4, .section-title, .hero-headline, .quote-title, .quote-strip-copy 
 .svc-hero-btns .btn{ width:auto; display:inline-flex; align-items:center; justify-content:center; margin:0; }
 .svc-gallery img{ max-height:420px; width:auto; max-width:100%; margin:0 auto; }
 @media (max-width:860px){ .svc-hero{ width:100%; left:0; transform:none; } .svc-hero-btns .btn{ width:100%; } }
+.cost-est{ border:1px solid var(--border,#e5e7eb); border-radius:12px; padding:1.1rem 1.2rem; background:#f6fafb; margin:1rem 0 1.5rem; }
+.cost-est select{ display:block; width:100%; margin:.5rem 0 .8rem; padding:.7rem; border-radius:8px; border:1.5px solid #cfd8dc; font:inherit; }
+.ce-range{ font-size:1.25rem; font-weight:800; margin:.2rem 0; }
+.ce-note{ margin:0 0 1rem; color:#44545b; }
