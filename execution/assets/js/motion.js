@@ -16,7 +16,7 @@
   // section + scroll reveals (1,4) with stagger
   root.classList.add('ns-m');
   var sel='.section-eyebrow,.section-title,.section-sub,.svc-card,.review-card,.trust-point,.area-column,.faq-item,.price-strip > *,.gallery-header,.gallery-footer,.social-links,main h2,.quick-facts,.svc-gallery figure,.svc-options > *,.guide-list li,.pg-item,.guide-table-wrap';
-  var els=[].slice.call(d.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();return r.top>innerHeight*0.9&&!e.closest('.hero,.site-header,.svc-hero')});
+  var els=[].slice.call(d.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();var pr=e.parentElement;return r.top>innerHeight*0.9&&!e.closest('.hero,.site-header,.svc-hero')&&!(pr.scrollWidth>pr.clientWidth+4)});
   els.forEach(function(e){var p=e.parentElement,i=[].indexOf.call(p.children,e);e.style.setProperty('--d',Math.min(i,6)*0.07+'s');e.classList.add('ns-reveal');});
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('ns-in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
   els.forEach(function(e){io.observe(e)});
