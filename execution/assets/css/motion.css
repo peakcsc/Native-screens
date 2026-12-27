@@ -1,0 +1,48 @@
+/* Native Screens motion layer: light, transform/opacity only, off for reduced-motion */
+@view-transition { navigation: auto; }                                   /* 2. page transitions */
+::view-transition-old(root){animation:ns-out .28s ease both}
+::view-transition-new(root){animation:ns-in .38s ease both}
+@keyframes ns-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes ns-in{from{opacity:0;transform:translateY(10px)}}
+
+.ns-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#14b8a6,#0e7490);z-index:2000;pointer-events:none}  /* 4. scroll progress */
+
+html.ns-m .ns-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}  /* 1/4. section + scroll reveals */
+html.ns-m .ns-reveal.ns-in{opacity:1;transform:none}
+html.ns-m .section-title.ns-reveal{transform:translateY(18px) scale(.98)}
+html.ns-m .section-title.ns-in{transform:none}
+
+.hero-overlay,.hero-video{will-change:auto}
+.ns-parallax{will-change:transform}                                        /* 3. parallax */
+
+/* 6. media showcase */
+.svc-card-media,.svc-gallery figure,.pg-item,.svc-hero figure{overflow:hidden}
+.svc-card-media img,.svc-gallery img,.pg-item img,.infinite-scroll img{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.svc-card:hover .svc-card-media img,.svc-gallery figure:hover img,.pg-item:hover img,.infinite-scroll img:hover{transform:scale(1.06);filter:saturate(1.1)}
+
+/* 5. cursor interactions (desktop only) */
+@media (hover:hover) and (pointer:fine){
+  .svc-card,.review-card,.trust-point{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .svc-card::after,.review-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(20,184,166,.16),transparent 60%)}
+  .svc-card:hover::after,.review-card:hover::after{opacity:1}
+  .svc-card:hover,.review-card:hover{box-shadow:0 18px 40px -18px rgba(14,116,144,.45)}
+  .btn,.social-link{transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,box-shadow .25s}
+}
+
+/* 7. micro interactions */
+.btn:active,.social-link:active,.quote-chip:active{transform:scale(.96)!important}
+.btn-quote,.btn-hero-call{position:relative;overflow:hidden}
+.btn-quote::before,.btn-hero-call::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn-quote:hover::before,.btn-hero-call:hover::before{transform:translateX(120%);transition:transform .8s ease}
+a[href^="tel:"].btn:hover svg,a[href^="tel:"].big-phone:hover{animation:ns-ring .5s ease}
+@keyframes ns-ring{25%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+.faq-item summary,.faq-item button{transition:color .2s}
+main p a:not(.btn),.guide-container a:not(.btn){background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+main p a:not(.btn):hover,.guide-container a:not(.btn):hover{background-size:100% 1.5px}
+
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  html.ns-m .ns-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .ns-progress,.btn::before{display:none}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
