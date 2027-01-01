@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+ <symbol id="pool" viewBox="0 0 64 48">
+  <path d="M4 33V16L19 5h26l15 11v17M4 16h56M18 33V16l7-11m21 28V16L39 5m-7 0v21M4 25h56"/>
+  <path d="M5 37q4 3 9 0t9 0t9 0t9 0t9 0t9 0M5 42q4 3 9 0t9 0t9 0t9 0t9 0t9 0M25 37V27a3 3 0 0 1 6 0m3 10V27a3 3 0 0 1 6 0m-15 3h9m-9 4h9"/>
+ </symbol>
+ <symbol id="patio" viewBox="0 0 64 48">
+  <path d="M3 19 20 6h24l17 13H3zm17-13 12 13m12-13L32 19M6 19v23h52V19M17 19v23m30-23v23M6 33h11m30 0h11"/>
+  <path d="M23 42v-9a2 2 0 1 1 4 0v2h10v-2a2 2 0 1 1 4 0v9m-16-11v-3q0-2 2-2h10q2 0 2 2v3m-16 8h18m-9-13v9"/>
+ </symbol>
+ <symbol id="rescreen" viewBox="0 0 64 48">
+  <path d="M7 42V5h46v16M7 42h26m-22-4V9h38v10m-38 19h21"/>
+  <path stroke-width="1" d="M16 9v29m5-29v29m5-29v29m5-29v29m5-29v20m5-20v13m4-13v11m-34-6h38m-38 5h38m-38 5h28m-28 5h24m-24 5h21"/>
+  <path d="M54 24a7 7 0 0 0-9 9l-9 8a2.4 2.4 0 1 0 3 3l9-8a7 7 0 0 0 9-9l-4 4-3-1-1-2Z"/>
+ </symbol>
+ <symbol id="roof" viewBox="0 0 64 48">
+  <path d="M3 21 16 7h43L48 21H3v4h45l11-14V7M6 25v17h3V25m34 0v17h3V25m9-9v21h3V13M14 21 26 7M25 21 37 7M36 21 48 7M3 42h46l11-5M15 25v12h28"/>
+ </symbol>
+ <symbol id="gutter" viewBox="0 0 64 48">
+  <path d="M5 8h43l11 8H4l1 4h2l2 6h44l6-10m-17 0 3 4 2 6m-1 0v4l-5 4v8h5v-6l5-4v-6M10 12h43M16 8l10-5m6 5 10-5"/>
+  <path d="M15 31c0 2-3 4-3 6a3 3 0 0 0 6 0c0-2-3-4-3-6zm12 3c0 2-3 4-3 6a3 3 0 0 0 6 0c0-2-3-4-3-6z"/>
+ </symbol>
+ <symbol id="shutters" viewBox="0 0 64 48">
+  <path d="M8 5h48v37H8zm4 4h40v29H12zm3 10h34m-34 4h34m-34 4h34m-34 4h34m-34 4h34M21 9v6m11-6v6M43 9v6m-31 0h40M5 42h54"/>
+ </symbol>
+</svg>

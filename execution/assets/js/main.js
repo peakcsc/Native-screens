@@ -155,7 +155,7 @@ async function handleSubmit(e) {
     Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
     navigator.sendBeacon(WEBHOOK_URL, fd);
   } catch (_) {}
-  try { (window.dataLayer = window.dataLayer || []).push({ event: 'quote_submit', form_id: form.id || 'quoteForm' }); } catch (_) {}
+  try { (window.dataLayer = window.dataLayer || []).push({ event: 'quote_submit', form_id: 'estimateForm' }); } catch (_) {}
   e.target.reset();
   // Show inline success message instead of a popup
   const form = document.getElementById('estimateForm');
@@ -227,6 +227,7 @@ function handleQuote(e) {
     fd.append('source',  form.id === 'quoteForm2' ? 'nativescreens.com — estimate section' : 'nativescreens.com — hero quote');
     navigator.sendBeacon(WEBHOOK_URL, fd);
   } catch (_) {}
+  try { (window.dataLayer = window.dataLayer || []).push({ event: 'quote_submit', form_id: form.id || 'quoteForm' }); } catch (_) {}
 
   // Show this form's success panel
   const success = form.parentElement.querySelector('.quote-success');
